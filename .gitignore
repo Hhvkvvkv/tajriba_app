@@ -1,0 +1,13 @@
+.dart_tool/
+.packages
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+pubspec.lock
+**/doc/api/
+*.iml
+.idea/
+.metadata
+*.swp
+*.swo
+.DS_Store
