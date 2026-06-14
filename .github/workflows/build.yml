@@ -41,8 +41,21 @@ jobs:
       - name: Build APK
         run: flutter build apk --release
 
-      - name: Upload APK
+      - name: Upload APK (Artifact)
         uses: actions/upload-artifact@v4
         with:
           name: app-release
           path: build/app/outputs/flutter-apk/app-release.apk
+
+      - name: Create Release & Upload APK
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: build-${{ github.run_id }}
+          name: Build #${{ github.run_number }}
+          body: |
+            ✅ APK build successful
+            📅 Date: ${{ github.event.repository.updated_at }}
+            📦 Size: ~43MB
+          files: build/app/outputs/flutter-apk/app-release.apk
+          generate_release_notes: false
+          make_latest: true
